@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>PortalTab — two-window physics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <canvas id="world" aria-label="Physics sandbox. Click and drag to launch the ball."></canvas>
+    <div class="edge edge-left" aria-hidden="true"></div>
+    <div class="edge edge-right" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PortalTab home"><span class="brand-mark">p</span><span>PORTAL<span class="brand-light">TAB</span></span></a>
+      <div class="live-label"><span class="live-dot"></span><span id="status-label">Solo window</span></div>
+    </header>
+
+    <section class="panel intro">
+      <p class="eyebrow">A SMALL EXPERIMENT IN SHARED SPACE</p>
+      <h1>One ball.<br><em>Two windows.</em></h1>
+      <p class="lede">Put another window beside this one and watch the edge become a doorway.</p>
+      <button class="primary" id="spawn"><span class="button-icon">↗</span> Spawn a ball</button>
+      <p class="hint">Or drag anywhere on the canvas to flick it.</p>
+    </section>
+
+    <aside class="panel readout">
+      <div class="readout-head"><span>WINDOW READOUT</span><span class="readout-live">● LIVE</span></div>
+      <dl>
+        <div><dt>THIS WINDOW</dt><dd id="window-id">connecting…</dd></div>
+        <div><dt>NEIGHBOUR</dt><dd id="peer-label">Looking around</dd></div>
+        <div><dt>PORTAL EDGE</dt><dd id="edge-label">—</dd></div>
+      </dl>
+      <div class="readout-foot"><span class="coordinate-dot"></span><span id="coords">Waiting for viewport</span></div>
+    </aside>
+
+    <div class="edge-note left-note">LEFT PORTAL</div>
+    <div class="edge-note right-note">RIGHT PORTAL</div>
+    <footer><span>PORTALTAB / 02</span><span>DRAG TO SEND IT THROUGH</span><span>ESCAPE VELOCITY, NOT A KEYBOARD SHORTCUT</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
